@@ -1,0 +1,164 @@
+#include <stdio.h>
+
+void addMatrices();
+void saddlePoint();
+void inverseMatrix();
+void magicSquare();
+
+int main() {
+    int choice;
+
+    printf("\n==== MATRIX OPERATIONS MENU ====\n");
+    printf("1. Addition of Two Matrices\n");
+    printf("2. Saddle Point of a Matrix\n");
+    printf("3. Inverse of a 2x2 Matrix\n");
+    printf("4. Check Magic Square\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch(choice) {
+        case 1: addMatrices(); break;
+        case 2: saddlePoint(); break;
+        case 3: inverseMatrix(); break;
+        case 4: magicSquare(); break;
+        default: printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
+
+void addMatrices() {
+    int r, c, i, j;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    int A[r][c], B[r][c], sum[r][c];
+
+    printf("Enter elements of Matrix A:\n");
+    for(i=0;i<r;i++)
+        for(j=0;j<c;j++)
+            scanf("%d", &A[i][j]);
+
+    printf("Enter elements of Matrix B:\n");
+    for(i=0;i<r;i++)
+        for(j=0;j<c;j++)
+            scanf("%d", &B[i][j]);
+
+    for(i=0;i<r;i++)
+        for(j=0;j<c;j++)
+            sum[i][j] = A[i][j] + B[i][j];
+
+    printf("Resultant Matrix:\n");
+    for(i=0;i<r;i++){
+        for(j=0;j<c;j++)
+            printf("%d ", sum[i][j]);
+        printf("\n");
+    }
+}
+
+void saddlePoint() {
+    int n, i, j;
+
+    printf("Enter order of square matrix: ");
+    scanf("%d", &n);
+
+    int A[n][n];
+    int min, colIndex, found = 0;
+
+    printf("Enter elements:\n");
+    for(i=0;i<n;i++)
+        for(j=0;j<n;j++)
+            scanf("%d", &A[i][j]);
+
+    for(i=0;i<n;i++) {
+        min = A[i][0];
+        colIndex = 0;
+
+        for(j=1;j<n;j++) {
+            if(A[i][j] < min) {
+                min = A[i][j];
+                colIndex = j;
+            }
+        }
+
+        int isSaddle = 1;
+        for(j=0;j<n;j++) {
+            if(A[j][colIndex] > min) {
+                isSaddle = 0;
+                break;
+            }
+        }
+
+        if(isSaddle) {
+            printf("Saddle Point: %d\n", min);
+            found = 1;
+        }
+    }
+
+    if(!found)
+        printf("No Saddle Point found.\n");
+}
+
+void inverseMatrix() {
+    float A[2][2], det;
+
+    printf("Enter elements of 2x2 matrix:\n");
+    for(int i=0;i<2;i++)
+        for(int j=0;j<2;j++)
+            scanf("%f", &A[i][j]);
+
+    det = A[0][0]*A[1][1] - A[0][1]*A[1][0];
+
+    if(det == 0) {
+        printf("Inverse does not exist (Determinant = 0)\n");
+        return;
+    }
+
+    printf("Inverse Matrix:\n");
+    printf("%.2f %.2f\n",  A[1][1]/det, -A[0][1]/det);
+    printf("%.2f %.2f\n", -A[1][0]/det,  A[0][0]/det);
+}
+
+void magicSquare() {
+    int n, i, j;
+
+    printf("Enter order of square matrix: ");
+    scanf("%d", &n);
+
+    int A[n][n];
+    int sumRow, sumCol, sumDiag1 = 0, sumDiag2 = 0;
+    int isMagic = 1;
+
+    printf("Enter elements:\n");
+    for(i=0;i<n;i++)
+        for(j=0;j<n;j++)
+            scanf("%d", &A[i][j]);
+
+    int magicSum = 0;
+    for(j=0;j<n;j++)
+        magicSum += A[0][j];
+
+    for(i=0;i<n;i++) {
+        sumRow = sumCol = 0;
+        for(j=0;j<n;j++) {
+            sumRow += A[i][j];
+            sumCol += A[j][i];
+        }
+        if(sumRow != magicSum || sumCol != magicSum)
+            isMagic = 0;
+    }
+
+    for(i=0;i<n;i++) {
+        sumDiag1 += A[i][i];
+        sumDiag2 += A[i][n-i-1];
+    }
+
+    if(sumDiag1 != magicSum || sumDiag2 != magicSum)
+        isMagic = 0;
+
+    if(isMagic)
+        printf("It is a Magic Square.\n");
+    else
+        printf("It is NOT a Magic Square.\n");
+}

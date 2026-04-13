@@ -1,0 +1,46 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 #include <stdio.h>\
+#include <string.h>\
+\
+int main() \{\
+    char str1[100], str2[100], rev[100];\
+    int i, len, flag = 0;\
+\
+    printf("Enter a string: ");\
+    scanf("%s", str1);\
+\
+    printf("Enter another string: ");\
+    scanf("%s", str2);\
+\
+    len = strlen(str1);\
+    printf("Length = %d\\n", len);\
+\
+    for(i = 0; i < len; i++) \{\
+        rev[i] = str1[len - i - 1];\
+    \}\
+    rev[len] = '\\0';\
+    printf("Reversed = %s\\n", rev);\
+\
+    if(strcmp(str1, str2) == 0)\
+        printf("Strings are equal\\n");\
+    else\
+        printf("Strings are not equal\\n");\
+\
+    if(strcmp(str1, rev) == 0)\
+        printf("Palindrome\\n");\
+    else\
+        printf("Not Palindrome\\n");\
+\
+    if(strstr(str1, str2) != NULL)\
+        printf("Substring found\\n");\
+    else\
+        printf("Substring not found\\n");\
+\
+    return 0;\
+\}}

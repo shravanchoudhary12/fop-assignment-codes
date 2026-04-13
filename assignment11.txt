@@ -1,0 +1,80 @@
+#include <stdio.h>
+
+int main()
+{
+    int num, i, j;
+    long long fact = 1;
+    int isPrime = 1;
+    double sqrt = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    
+    if (num >= 0)
+    {
+        double guess = num / 2.0;
+        for (i = 0; i < 20; i++)   
+        {
+            guess = (guess + num / guess) / 2;
+        }
+        sqrt = guess;
+        printf("Square Root = %.3lf\n", sqrt);
+    }
+    else
+    {
+        printf("Square Root not defined for negative numbers\n");
+    }
+
+    
+    printf("Square = %d\n", num * num);
+
+    printf("Cube = %d\n", num * num * num);
+
+    if (num <= 1)
+        isPrime = 0;
+    else
+    {
+        for (i = 2; i <= num / 2; i++)
+        {
+            if (num % i == 0)
+            {
+                isPrime = 0;
+                break;
+            }
+        }
+    }
+
+    if (isPrime)
+        printf("The number is Prime\n");
+    else
+        printf("The number is Not Prime\n");
+    if (num < 0)
+        printf("Factorial not defined for negative numbers\n");
+    else
+    {
+        for (i = 1; i <= num; i++)
+            fact *= i;
+
+        printf("Factorial = %lld\n", fact);
+    }
+
+    printf("Prime Factors: ");
+    int temp = num;
+
+    for (i = 2; i <= temp; i++)
+    {
+        while (temp % i == 0)
+        {
+            printf("%d ", i);
+            temp = temp / i;
+        }
+    }
+
+    if (num <= 1)
+        printf("None");
+
+    printf("\n");
+
+    return 0;
+}
